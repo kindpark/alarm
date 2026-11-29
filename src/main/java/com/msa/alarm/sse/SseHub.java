@@ -40,21 +40,6 @@ public class SseHub {
         }
         return emitter;
     }
-    @Scheduled(fixedRate = 15000)
-    public void ping(){
-        emitters.forEach((userId, userEmitters) -> {
-                    for(SseEmitter emitter : userEmitters){
-                        try{
-                            emitter.send(SseEmitter.event().comment("ping"));
-                        }catch (Exception e){
-                            // 끊긴 연결은 목록에서만 뺀다. 여기서 complete() 를 부르면 이미 끊긴 요청을
-                            // 스프링이 오류로 다시 처리해 GlobalExceptionHandler 로그가 남는다 (2026-11-21 확인)
-                            removeEmitter(userId, emitter);
-                        }
-                    }
-                }
-        );
-    }
     // 유저에게 정보 전송
     public Integer sendToUser(Long userId, String eventName, NotificationResponseDto dto){
         List<SseEmitter> userEmitters = emitters.get(userId);

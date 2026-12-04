@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -27,7 +28,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    JsonMapper jsonMapper,
-                                                   JwtUtil jwtUtil) throws Exception {
+                                                   JwtUtil jwtUtil,
+                                                   StringRedisTemplate redisTemplate) throws Exception {
             http
                     // 쿠키 인증이라 CSRF 를 끄는 건 SameSite 쿠키 설정 등을 믿는다는 뜻. User-Service 정책과 맞출 것
                     .csrf(AbstractHttpConfigurer::disable)
@@ -48,7 +50,7 @@ public class SecurityConfig {
                             .accessDeniedHandler((req, res, ex) ->
                                     writeError(res, jsonMapper, 403, "FORBIDDEN", "접근 권한이 없습니다."))
                     )
-                    .addFilterBefore(new JwtAuthenticationFilter(jwtUtil), UsernamePasswordAuthenticationFilter.class);
+                    .addFilterBefore(new JwtAuthenticationFilter(jwtUtil, redisTemplate), UsernamePasswordAuthenticationFilter.class);
                     return http.build();
         }
 

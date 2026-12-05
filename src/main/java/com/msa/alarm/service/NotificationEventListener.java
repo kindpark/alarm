@@ -32,6 +32,10 @@ public class NotificationEventListener {
             notificationService.deletedUsersAlarm(evt.getActorId());
             return;
         }
+        if(evt.getType().equals("user.token.revoked")){
+            hub.revokeEmitter(evt.getActorId());
+            return;
+        }
         if (!NotificationService.NOTIFIABLE_TYPES.contains(
                 evt.getType())
                 || evt.getRecipientId() == null) {

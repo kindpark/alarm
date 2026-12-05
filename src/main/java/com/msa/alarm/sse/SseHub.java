@@ -1,6 +1,7 @@
 package com.msa.alarm.sse;
 
 import com.msa.alarm.dto.NotificationResponseDto;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -10,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-
+@Slf4j
 @Component
 public class SseHub {
     private final Map<Long, CopyOnWriteArrayList<SseEmitter>> emitters
@@ -74,6 +75,22 @@ public class SseHub {
         emitters.computeIfPresent(userId, (k, list) -> {
             list.remove(emitter);
             return list.isEmpty() ? null : list;
+        });
+    }
+
+    // emitter 끊고 삭제
+    public void revokeEmitter(Long userId){
+        List<SseEmitter> userEmitters = emitters.remove(userId);
+        if(userEmitters == null || userEmitters.isEmpty()){
+            return;
+        }
+        userEmitters.forEach(emitter -> {
+            try{
+                emitter.complete();
+            }catch(Exception e){
+                // 무시
+                log.debug("회원 정보 변경자의 emitter를 폐기했지만, 에러 발생 userId {}",userId, e);
+            }
         });
     }
 }

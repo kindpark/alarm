@@ -23,6 +23,7 @@ public class RabbitMQConfig {
                     "reply.created",
                     "like.created",
                     "repost.created",
+                    "user.token.revoked",
                     "quote.created",
                     "user.deleted");
 

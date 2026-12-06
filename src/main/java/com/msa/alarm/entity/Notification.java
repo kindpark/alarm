@@ -9,7 +9,8 @@ import lombok.NoArgsConstructor;
 import java.time.Instant;
 
 @Entity
-@Table(name="notifications")
+@Table(name="notifications",
+        indexes = @Index(name = "idx_notification_recipient_id", columnList = "recipient_id"))
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor

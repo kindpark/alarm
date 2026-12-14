@@ -26,7 +26,8 @@ public class RabbitMQConfig {
                     "user.token.revoked",
                     "quote.created",
                     "user.deleted",
-                    "user.created");
+                    "user.created",
+                    "dm.created");
 
     public static final String EXCHANGE_NAME = "sns.events";
 

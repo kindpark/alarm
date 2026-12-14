@@ -28,6 +28,9 @@ public class NotificationEventListener {
 
     @RabbitListener(queues = "${rabbitmq.queue.name}") // 실제 큐 이름 또는 프로퍼티 지정 필요
     public void handleEvent(EventMessage evt) {
+        if(evt.getType().equals("dm.created")){
+            return;
+        }
         if(evt.getType().equals("user.deleted")){
             notificationService.deletedUsersAlarm(evt.getActorId());
             return;

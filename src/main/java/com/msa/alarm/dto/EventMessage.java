@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.time.Instant;
 import java.time.OffsetDateTime;
 
 // RabbitMQ 로 들어오는 이벤트 (API_SPEC §9.2). 모든 이벤트가 같은 봉투 모양을 쓴다.
@@ -19,8 +20,7 @@ public class EventMessage {
     private String eventId;
     // follow.created / reply.created / like.created / repost.created ...
     private String type;
-    // "2026-11-17T09:30:00Z" 처럼 UTC 로 온다
-    private OffsetDateTime occurredAt;
+    private Instant occurredAt;
     // 행동한 사람
     private Long actorId;
     // 알림 받을 사람. 피드 전용 이벤트는 null
@@ -28,4 +28,6 @@ public class EventMessage {
     private Long postId;
     // 답글일 때 부모 글
     private Long parentId;
+    // 방 id(채팅용)
+    private Long roomId;
 }

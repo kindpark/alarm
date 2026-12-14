@@ -42,7 +42,7 @@ public class SseHub {
         return emitter;
     }
     // 유저에게 정보 전송
-    public Integer sendToUser(Long userId, String eventName, NotificationResponseDto dto){
+    public Integer sendToUser(Long userId, String eventName, Object dto){
         List<SseEmitter> userEmitters = emitters.get(userId);
         if(userEmitters == null || userEmitters.isEmpty()){
             return 0;

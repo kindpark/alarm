@@ -2,6 +2,7 @@ package com.msa.alarm.service;
 
 import com.msa.alarm.dto.EventMessage;
 import com.msa.alarm.dto.NotificationResponseDto;
+import com.msa.alarm.dto.SenderRoomDto;
 import com.msa.alarm.entity.Notification;
 import com.msa.alarm.repository.NotificationRepository;
 import com.msa.alarm.sse.SseHub;
@@ -29,6 +30,7 @@ public class NotificationEventListener {
     @RabbitListener(queues = "${rabbitmq.queue.name}") // 실제 큐 이름 또는 프로퍼티 지정 필요
     public void handleEvent(EventMessage evt) {
         if(evt.getType().equals("dm.created")){
+            hub.sendToUser(evt.getRecipientId(), "dm", SenderRoomDto.of(evt.getActorId(), evt.getRoomId()));
             return;
         }
         if(evt.getType().equals("user.deleted")){
@@ -53,7 +55,7 @@ public class NotificationEventListener {
 
         Long recipientId = evt.getRecipientId();
         Instant createdAt = (evt.getOccurredAt() != null ?
-                evt.getOccurredAt() : OffsetDateTime.now(ZoneOffset.UTC)).toInstant();
+                evt.getOccurredAt() : Instant.now());
 
         Notification saved;
         try {

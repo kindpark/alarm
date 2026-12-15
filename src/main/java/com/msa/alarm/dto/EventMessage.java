@@ -30,4 +30,6 @@ public class EventMessage {
     private Long parentId;
     // 방 id(채팅용)
     private Long roomId;
+    // 메시지 내용
+    private String content;
 }

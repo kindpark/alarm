@@ -1,6 +1,5 @@
 package com.msa.alarm.entity;
 
-import com.google.errorprone.annotations.InlineMeValidationDisabled;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

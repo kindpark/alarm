@@ -1,5 +1,6 @@
 package com.msa.alarm.security;
 
+import com.msa.alarm.common.ErrorResponse;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

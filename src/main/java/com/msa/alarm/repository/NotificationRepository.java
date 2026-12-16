@@ -1,7 +1,6 @@
 package com.msa.alarm.repository;
 
 import com.msa.alarm.entity.Notification;
-import org.aspectj.weaver.ast.Not;
 import org.springframework.data.domain.Limit;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;

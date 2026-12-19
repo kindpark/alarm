@@ -1,12 +1,12 @@
 package com.msa.alarm.sse;
 
-import com.msa.alarm.dto.NotificationResponseDto;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -54,6 +54,16 @@ public class SseHub {
             }
         }
         return deliverCount;
+    }
+    // 15초 마다 살아있음을 알리는 스케쥴 메서드. 알아서 부르니 어딘가에 넣을 이유 X
+    @Scheduled(fixedDelay = 15000)
+    public void ping(){
+        String pings = "ping";
+        emitters.forEach((userId, emitters) -> {
+            new ArrayList<>(emitters).forEach(userEmitters -> {
+                sendToClient(userEmitters, userId, pings, pings);
+            });
+        });
     }
     // 왜 private?
     // 허브 내에서만 쓰이는 도우미 메서드이므로 타 클래스가 알 필요 없음

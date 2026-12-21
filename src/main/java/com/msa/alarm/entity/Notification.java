@@ -1,7 +1,7 @@
 package com.msa.alarm.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -11,8 +11,7 @@ import java.time.Instant;
 @Table(name="notifications",
         indexes = @Index(name = "idx_notification_recipient_id", columnList = "recipient_id"))
 @Getter
-@AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Notification {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

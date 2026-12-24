@@ -1,4 +1,4 @@
-package com.msa.alarm.security;
+package com.msa.alarm.global.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

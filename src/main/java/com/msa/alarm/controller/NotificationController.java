@@ -1,9 +1,9 @@
 package com.msa.alarm.controller;
 
-import com.msa.alarm.common.BusinessException;
-import com.msa.alarm.common.ErrorCode;
-import com.msa.alarm.dto.NotificationPageResponse;
-import com.msa.alarm.dto.UnreadCountResponse;
+import com.msa.alarm.global.common.BusinessException;
+import com.msa.alarm.global.common.ErrorCode;
+import com.msa.alarm.dto.NotificationPageResponseDto;
+import com.msa.alarm.dto.UnreadCountResponseDto;
 import com.msa.alarm.service.NotificationService;
 import com.msa.alarm.sse.SseHub;
 import jakarta.servlet.http.HttpServletResponse;
@@ -31,7 +31,7 @@ public class NotificationController {
 
     // GET /api/v1/notifications?cursor=&size=
     @GetMapping
-    public NotificationPageResponse getPage(@AuthenticationPrincipal Long userId,
+    public NotificationPageResponseDto getPage(@AuthenticationPrincipal Long userId,
             @RequestParam(required = false) Long cursor,
             @RequestParam(defaultValue = "20") int size) {
         return service.getPage(userId, cursor, size);
@@ -39,7 +39,7 @@ public class NotificationController {
 
     // GET /api/v1/notifications/unread-count
     @GetMapping("/unread-count")
-    public UnreadCountResponse countUnread(@AuthenticationPrincipal Long userId) {
+    public UnreadCountResponseDto countUnread(@AuthenticationPrincipal Long userId) {
         return service.countUnread(userId);
     }
 

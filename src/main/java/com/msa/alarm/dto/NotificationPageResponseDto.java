@@ -12,7 +12,7 @@ import java.util.List;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class NotificationPageResponse {
+public class NotificationPageResponseDto {
     private List<NotificationResponseDto> notifications;
     // null 이면 마지막 페이지
     private Long nextCursor;

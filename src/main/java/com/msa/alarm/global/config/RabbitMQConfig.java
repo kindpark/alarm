@@ -1,4 +1,4 @@
-package com.msa.alarm.config;
+package com.msa.alarm.global.config;
 
 import org.springframework.amqp.core.*;
 import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;

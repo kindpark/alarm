@@ -9,6 +9,6 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class UnreadCountResponse {
+public class UnreadCountResponseDto {
     private long count;
 }

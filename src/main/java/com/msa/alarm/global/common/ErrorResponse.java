@@ -1,4 +1,4 @@
-package com.msa.alarm.common;
+package com.msa.alarm.global.common;
 
 /** 모든 에러 응답의 공통 형식: { "code", "message", "status" } */
 public record ErrorResponse(String code, String message, int status) {

@@ -1,4 +1,4 @@
-package com.msa.alarm.config;
+package com.msa.alarm.global.config;
 
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;

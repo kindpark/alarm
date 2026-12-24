@@ -1,4 +1,4 @@
-package com.msa.alarm.security;
+package com.msa.alarm.global.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;

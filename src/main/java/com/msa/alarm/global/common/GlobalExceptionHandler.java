@@ -1,4 +1,4 @@
-package com.msa.alarm.common;
+package com.msa.alarm.global.common;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;

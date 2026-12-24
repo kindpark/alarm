@@ -1,9 +1,9 @@
 package com.msa.alarm.service;
 
-import com.msa.alarm.config.RabbitMQConfig;
-import com.msa.alarm.dto.NotificationPageResponse;
+import com.msa.alarm.global.config.RabbitMQConfig;
+import com.msa.alarm.dto.NotificationPageResponseDto;
 import com.msa.alarm.dto.NotificationResponseDto;
-import com.msa.alarm.dto.UnreadCountResponse;
+import com.msa.alarm.dto.UnreadCountResponseDto;
 import com.msa.alarm.entity.Notification;
 import com.msa.alarm.repository.NotificationRepository;
 
@@ -24,7 +24,7 @@ public class NotificationService {
     private final NotificationRepository notificationRepository;
     // 알림 페이지 띄우기
     @Transactional(readOnly = true)
-    public NotificationPageResponse getPage(
+    public NotificationPageResponseDto getPage(
             Long userId,
             Long cursor,
              int size
@@ -40,7 +40,7 @@ public class NotificationService {
         List<Notification> targetIds = hasNext ? fetchedIds.subList(0, pageSize) : fetchedIds;
         // 타겟 아이디에 알림이 없다면 빈걸 리턴
         if(targetIds.isEmpty()){
-            return new NotificationPageResponse(List.of(),null);
+            return new NotificationPageResponseDto(List.of(),null);
         }
         // dto 변환
         List<NotificationResponseDto> items = targetIds.stream()
@@ -49,13 +49,13 @@ public class NotificationService {
         // nextCursor 계산 및 반환
         Long nextCursor = hasNext ? targetIds.get(targetIds.size() - 1).getId() : null;
 
-        return new NotificationPageResponse(items, nextCursor);
+        return new NotificationPageResponseDto(items, nextCursor);
     }
 
     // 읽지않은 알림 페이지 비동기 실행
     @Transactional(readOnly = true)
-    public UnreadCountResponse countUnread(Long userId){
-        return new UnreadCountResponse(notificationRepository.countByRecipientIdAndIsReadFalse(userId));
+    public UnreadCountResponseDto countUnread(Long userId){
+        return new UnreadCountResponseDto(notificationRepository.countByRecipientIdAndIsReadFalse(userId));
     }
 
     // 읽은걸 체크하는걸 비동기 실행

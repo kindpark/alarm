@@ -1,4 +1,4 @@
-package com.msa.alarm.dto;
+package com.msa.alarm.global.event;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;

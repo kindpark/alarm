@@ -1,4 +1,4 @@
-package com.msa.alarm.common;
+package com.msa.alarm.global.common;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

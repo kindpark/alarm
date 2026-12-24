@@ -1,6 +1,6 @@
-package com.msa.alarm.security;
+package com.msa.alarm.global.security;
 
-import com.msa.alarm.common.ErrorResponse;
+import com.msa.alarm.global.common.ErrorResponse;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

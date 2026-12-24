@@ -1,6 +1,7 @@
-package com.msa.alarm.service;
+package com.msa.alarm.listener;
 
-import com.msa.alarm.dto.EventMessage;
+import com.msa.alarm.service.NotificationService;
+import com.msa.alarm.global.event.EventMessage;
 import com.msa.alarm.dto.NotificationResponseDto;
 import com.msa.alarm.dto.SenderRoomDto;
 import com.msa.alarm.entity.Notification;
